@@ -1,2 +1,22 @@
 #include <stdio.h>
-int main(void){int a;scanf("%d",&a);int f=!(a<0||(a>=10&&a<12)||a>=15);if(f==1){printf("OK");}else{printf("NG");}return 0;}
+
+int main(void)
+{
+    int input;
+    scanf("%d", &input);
+
+    // 0以上15未満の範囲か調べる
+    int in_range = (0 <= input && input < 15);
+
+    // 10と11を除外し、範囲内ならOKと表示する
+    if (in_range && !(10 <= input && input < 12))
+    {
+        printf("OK");
+    }
+    else
+    {
+        printf("NG");
+    }
+
+    return 0;
+}
